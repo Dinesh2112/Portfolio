@@ -8,7 +8,7 @@ export interface Theme {
   name: string;
   color: string;
   glow: string;
-  bgTint: string; // The color injected into the background
+  bgTint: string;
 }
 
 export const themes: Theme[] = [
@@ -24,33 +24,36 @@ interface ThemeDockProps {
 }
 
 export default function ThemeDock({ currentTheme, onSelectTheme }: ThemeDockProps) {
-  
-  // Update CSS variables on theme change
   useEffect(() => {
-    document.documentElement.style.setProperty('--theme-accent', currentTheme.color);
-    document.documentElement.style.setProperty('--theme-bg-tint', currentTheme.bgTint);
-    document.documentElement.style.setProperty('--theme-glow', currentTheme.glow);
+    document.documentElement.style.setProperty("--theme-accent", currentTheme.color);
+    document.documentElement.style.setProperty("--theme-bg-tint", currentTheme.bgTint);
+    document.documentElement.style.setProperty("--theme-glow", currentTheme.glow);
   }, [currentTheme]);
 
   return (
-    <motion.div 
+    <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.5 }}
-      className="fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-black/50 backdrop-blur-2xl border border-white/10 p-2 rounded-full shadow-2xl pointer-events-auto"
+      transition={{ delay: 0.35 }}
+      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex items-center gap-2 bg-black/65 backdrop-blur-2xl border border-white/15 p-2 rounded-full shadow-2xl pointer-events-auto"
+      role="group"
+      aria-label="Theme color selector"
     >
-      <span className="text-[10px] uppercase font-bold tracking-widest text-white/50 pl-3 pr-1 hidden sm:inline">
+      <span className="text-[10px] uppercase font-bold tracking-widest text-white/60 pl-3 pr-1 hidden sm:inline">
         Theme
       </span>
-      <div className="flex items-center gap-1.5">
+      <div className="flex items-center gap-2">
         {themes.map((t) => {
           const isActive = currentTheme.id === t.id;
           return (
             <button
               key={t.id}
+              type="button"
               onClick={() => onSelectTheme(t)}
               title={t.name}
-              className="relative w-8 h-8 rounded-full flex items-center justify-center focus:outline-none cursor-pointer transition-transform hover:scale-110 shadow-lg"
+              aria-label={`Switch to ${t.name} theme`}
+              aria-pressed={isActive}
+              className="relative w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center cursor-pointer transition-transform hover:scale-110 active:scale-95 shadow-lg"
               style={{ backgroundColor: t.color }}
             >
               {isActive && (

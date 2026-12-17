@@ -8,26 +8,28 @@ export default function Preloader() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Lock scroll while loading
     document.body.style.overflow = "hidden";
 
     let currentProgress = 0;
     const interval = setInterval(() => {
-      currentProgress += Math.floor(Math.random() * 10) + 1;
-      if (currentProgress > 100) {
+      currentProgress += Math.floor(Math.random() * 16) + 12;
+      if (currentProgress >= 100) {
         currentProgress = 100;
         setProgress(100);
         clearInterval(interval);
         setTimeout(() => {
           setIsLoading(false);
-          document.body.style.overflow = "auto";
-        }, 800);
+          document.body.style.overflow = "";
+        }, 280);
       } else {
         setProgress(currentProgress);
       }
-    }, 100);
+    }, 65);
 
-    return () => clearInterval(interval);
+    return () => {
+      clearInterval(interval);
+      document.body.style.overflow = "";
+    };
   }, []);
 
   return (
@@ -37,29 +39,27 @@ export default function Preloader() {
           key="preloader"
           initial={{ y: 0 }}
           exit={{ y: "-100%" }}
-          transition={{ duration: 1.2, ease: [0.76, 0, 0.24, 1] }}
-          className="fixed inset-0 z-[99999] bg-[#111] flex flex-col items-center justify-center text-white"
+          transition={{ duration: 0.85, ease: [0.76, 0, 0.24, 1] }}
+          className="fixed inset-0 z-[99999] bg-[#0a0a0c] flex flex-col items-center justify-center text-white pointer-events-none"
         >
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full text-center mix-blend-difference">
-            <h1 className="text-[25vw] md:text-[20vw] font-black tracking-tighter leading-none">
+          <div className="w-full text-center px-4">
+            <span className="block text-[22vw] md:text-[18vw] font-black tracking-tighter leading-none tabular-nums">
               {progress}%
-            </h1>
+            </span>
           </div>
-          
-          <div className="absolute bottom-16 left-16 text-2xl font-bold uppercase tracking-widest font-mono text-gray-500">
-            Loading Assets
-          </div>
-          <div className="absolute bottom-16 right-16">
-            <motion.div 
-              className="w-64 h-2 bg-gray-800 rounded-full overflow-hidden"
-            >
-              <motion.div 
-                className="h-full bg-[#0055FF]"
+
+          <div className="absolute bottom-8 sm:bottom-14 inset-x-6 sm:inset-x-14 flex items-center justify-between gap-4">
+            <span className="text-xs sm:text-base font-bold uppercase tracking-widest font-mono text-neutral-400">
+              Loading Portfolio
+            </span>
+            <div className="w-32 sm:w-64 h-1.5 bg-neutral-800 rounded-full overflow-hidden">
+              <motion.div
+                className="h-full bg-[#2563EB]"
                 initial={{ width: "0%" }}
                 animate={{ width: `${progress}%` }}
-                transition={{ duration: 0.1 }}
+                transition={{ duration: 0.08 }}
               />
-            </motion.div>
+            </div>
           </div>
         </motion.div>
       )}
